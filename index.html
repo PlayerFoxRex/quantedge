@@ -3,12 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QuantEdge Alpha Engine v3.0 — LIVE PRODUCTION</title>
+<title>QuantEdge Alpha Engine v3.0 — Institutional Production</title>
 <script src="https://unpkg.com/lightweight-charts@5.1.0/dist/lightweight-charts.standalone.production.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,600;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ALL STYLES REMAIN IDENTICAL TO YOUR ORIGINAL HTML - I HAVE KEPT THE CSS FOR BREVITY */
-/* [INSERT ALL CSS FROM YOUR ORIGINAL HTML HERE] */
 :root {
   --void:#04060d; --deep:#070b14; --panel:#0c1120; --card:#111827;
   --hover:#162035; --lift:#1c2844;
@@ -47,19 +45,16 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
 .trust-val{font-family:var(--display);font-size:20px;letter-spacing:1px;}
 .trust-pos{color:var(--green2);}
 .trust-neg{color:var(--red2);}
-.trust-delta{font-family:var(--mono);font-size:9px;padding:2px 6px;border-radius:var(--r2);}
 .scan-btn{background:linear-gradient(135deg,var(--gold) 0%,#c07000 100%);color:#000;border:none;padding:7px 18px;font-family:var(--display);font-size:14px;letter-spacing:2px;cursor:pointer;border-radius:var(--r2);transition:all .2s;white-space:nowrap;}
 .scan-btn:hover{transform:translateY(-1px);box-shadow:0 4px 18px rgba(232,160,32,.4);}
 .scan-btn.running{animation:pulse-btn .7s infinite;}
 @keyframes pulse-btn{0%,100%{opacity:1;}50%{opacity:.6;}}
 .tabs{display:flex;background:var(--deep);border-bottom:1px solid var(--border2);flex-shrink:0;overflow-x:auto;}
-.tabs::-webkit-scrollbar{height:0;}
 .tab{padding:9px 16px;font-family:var(--body);font-size:10px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;color:var(--text3);border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap;display:flex;align-items:center;gap:5px;flex-shrink:0;}
 .tab:hover{color:var(--text2);background:var(--panel);}
 .tab.on{color:var(--gold2);border-bottom-color:var(--gold);background:var(--panel);}
 .tab.ref{margin-left:auto;border-left:1px solid var(--border2);}
 .tab .cnt{background:var(--gold);color:#000;border-radius:10px;padding:1px 5px;font-size:7px;font-weight:700;}
-.tab .cnt-g{background:var(--green);color:#000;border-radius:10px;padding:1px 5px;font-size:7px;font-weight:700;}
 .main{display:flex;flex:1;overflow:hidden;}
 .sidebar{width:210px;background:var(--deep);border-right:1px solid var(--border2);display:flex;flex-direction:column;overflow-y:auto;flex-shrink:0;}
 .content{flex:1;display:flex;flex-direction:column;overflow:hidden;}
@@ -72,86 +67,38 @@ body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradie
 .fl{display:block;font-size:8px;color:var(--text3);letter-spacing:.8px;margin-bottom:3px;font-family:var(--mono);}
 .fi{width:100%;background:var(--panel);border:1px solid var(--border2);color:var(--text1);padding:5px 7px;font-family:var(--mono);font-size:10px;border-radius:var(--r2);outline:none;transition:border-color .15s;}
 .fi:focus{border-color:var(--gold-dim);}
-.fi[type=range]{padding:3px 0;cursor:pointer;accent-color:var(--gold);}
 .rv{color:var(--gold2);font-size:12px;font-weight:700;}
-.chip{display:inline-flex;align-items:center;background:var(--panel);border:1px solid var(--border2);border-radius:var(--r2);padding:2px 7px;margin:2px;font-size:8px;cursor:pointer;transition:all .12s;color:var(--text3);}
-.chip.on{background:var(--gold-bg);border-color:var(--gold-dim);color:var(--gold);}
-.chip:hover{border-color:var(--text3);}
-.hyp-box{background:var(--gold-bg);border:1px solid var(--gold-dim);border-radius:var(--r3);padding:9px 10px;margin:10px 12px;font-size:9px;color:var(--text2);line-height:1.6;}
-.hyp-box strong{color:var(--gold2);display:block;margin-bottom:4px;font-size:8px;letter-spacing:1px;}
 .sc-bar{padding:7px 12px;background:var(--panel);border-bottom:1px solid var(--border2);display:flex;align-items:center;gap:14px;flex-shrink:0;flex-wrap:wrap;}
 .kpi{display:flex;align-items:center;gap:6px;font-size:9px;color:var(--text3);}
 .kpi .v{font-family:var(--mono);font-size:13px;font-weight:600;}
 .kpi.g .v{color:var(--green);}
-.kpi.y .v{color:var(--gold);}
-.kpi.r .v{color:var(--red);}
-.kpi.b .v{color:var(--blue);}
 .sc-info{margin-left:auto;font-family:var(--mono);font-size:8px;color:var(--text4);}
 .tbl-wrap{flex:1;overflow:auto;}
 table{width:100%;border-collapse:collapse;font-size:10px;}
 th{background:var(--card);color:var(--text3);font-family:var(--mono);font-size:7.5px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;padding:7px 9px;text-align:left;border-bottom:1px solid var(--border2);white-space:nowrap;cursor:pointer;position:sticky;top:0;z-index:10;}
-th:hover{color:var(--gold);}
 td{padding:8px 9px;border-bottom:1px solid var(--border);white-space:nowrap;vertical-align:middle;}
 tr{cursor:pointer;transition:background .1s;}
 tr:hover td{background:var(--hover);}
 tr.sel td{background:rgba(232,160,32,.05);}
-tr.grp-hd td{background:var(--card);padding:4px 9px;pointer-events:none;}
-.grp-label{font-family:var(--mono);font-size:7px;letter-spacing:2px;text-transform:uppercase;font-weight:600;}
 .rank{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:11px;flex-shrink:0;}
 .rank-g{background:rgba(0,208,132,.15);color:var(--green);border:1px solid var(--green-dim);}
 .rank-y{background:rgba(232,160,32,.12);color:var(--gold);border:1px solid var(--gold-dim);}
-.rank-b{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-dim);}
-.rank-r{background:var(--red-bg);color:var(--red);border:1px solid var(--red-dim);}
 .sts{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:var(--r2);font-size:8px;font-weight:700;font-family:var(--mono);letter-spacing:.5px;text-transform:uppercase;}
 .sts-rb{background:rgba(0,208,132,.12);color:var(--green2);border:1px solid rgba(0,208,132,.25);}
-.sts-rt{background:var(--blue-bg);color:var(--blue2);border:1px solid rgba(61,142,248,.25);}
 .sts-wt{background:var(--gold-bg);color:var(--gold2);border:1px solid rgba(232,160,32,.25);}
-.sts-tx{background:var(--red-bg);color:var(--red2);border:1px solid rgba(240,48,96,.25);}
-.bar-wrap{display:flex;align-items:center;gap:5px;}
-.bar{width:44px;height:3px;background:var(--void);border-radius:2px;overflow:hidden;}
-.bar-fill{height:100%;border-radius:2px;transition:width .6s ease;}
-.bf-g{background:linear-gradient(90deg,var(--green-dim),var(--green));}
-.bf-y{background:linear-gradient(90deg,var(--gold-dim),var(--gold));}
-.bf-b{background:linear-gradient(90deg,var(--blue-dim),var(--blue));}
-.bf-p{background:linear-gradient(90deg,#6a1f9e,var(--purple));}
 .rr{background:var(--card);border:1px solid var(--border2);padding:2px 7px;border-radius:var(--r2);font-weight:700;font-family:var(--mono);font-size:9px;}
 .rr-hi{color:var(--green2);border-color:var(--green-dim);}
-.rr-md{color:var(--gold2);border-color:var(--gold-dim);}
-.rr-lo{color:var(--text3);}
-.mcap-pill{font-size:8px;color:var(--text3);background:var(--card);border-radius:var(--r2);padding:1px 5px;font-family:var(--mono);}
-.up{color:var(--green);}
-.dn{color:var(--red);}
-.hz{font-size:8px;font-weight:700;padding:2px 6px;border-radius:var(--r2);font-family:var(--mono);}
-.hz-s{background:rgba(61,142,248,.1);color:var(--blue2);}
-.hz-m{background:var(--gold-bg);color:var(--gold2);}
-.hz-l{background:rgba(155,89,245,.1);color:var(--purple2);}
-.bayes{font-family:var(--mono);font-size:8px;padding:2px 7px;border-radius:var(--r2);font-weight:600;}
-.bayes-hi{background:rgba(0,208,132,.12);color:var(--green);border:1px solid var(--green-dim);}
-.bayes-md{background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-dim);}
-.bayes-lo{background:var(--red-bg);color:var(--red);border:1px solid var(--red-dim);}
 .dd-layout{display:flex;flex:1;overflow:hidden;}
 .dd-chart{flex:1;display:flex;flex-direction:column;border-right:1px solid var(--border2);overflow:hidden;}
 .dd-sidebar{width:310px;overflow-y:auto;background:var(--deep);flex-shrink:0;}
 .dd-hdr{padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--border2);display:flex;align-items:center;gap:12px;flex-shrink:0;}
 #chart-wrap{flex:1;background:var(--void);}
 .dd-ticker{font-family:var(--display);font-size:26px;letter-spacing:1px;color:var(--text1);}
-.dd-price{font-family:var(--mono);font-size:18px;color:var(--gold2);}
 .dd-sec{padding:11px 13px;border-bottom:1px solid var(--border);}
 .dd-lbl{font-family:var(--mono);font-size:7.5px;font-weight:600;letter-spacing:2px;color:var(--text3);text-transform:uppercase;margin-bottom:8px;}
 .lvl{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border);}
 .lvl-k{font-size:9px;color:var(--text3);display:flex;align-items:center;gap:5px;}
-.lvl-k::before{content:'';width:8px;height:2px;border-radius:1px;display:inline-block;}
-.lvl-entry .lvl-k::before{background:var(--gold);}
-.lvl-t1 .lvl-k::before{background:var(--green);}
-.lvl-t2 .lvl-k::before{background:#69ffbe;}
-.lvl-t3 .lvl-k::before{background:var(--teal);}
-.lvl-sl .lvl-k::before{background:var(--red);}
 .lvl-v{font-family:var(--mono);font-size:11px;font-weight:600;}
-.lvl-entry .lvl-v{color:var(--gold2);}
-.lvl-t1 .lvl-v{color:var(--green);}
-.lvl-t2 .lvl-v{color:#69ffbe;}
-.lvl-t3 .lvl-v{color:var(--teal);}
-.lvl-sl .lvl-v{color:var(--red2);}
 .hyt{background:var(--card);border:1px solid var(--border2);border-radius:var(--r3);padding:9px 10px;margin-top:7px;}
 .hyt-row{display:flex;justify-content:space-between;padding:3px 0;font-size:9px;}
 .hyt-k{color:var(--text3);}
@@ -160,84 +107,15 @@ tr.grp-hd td{background:var(--card);padding:4px 9px;pointer-events:none;}
 .sig-k{color:var(--text3);}
 .sig-pass{color:var(--green);}
 .sig-fail{color:var(--red);}
-.sig-warn{color:var(--gold);}
 .hyp-block{background:var(--gold-bg);border:1px solid var(--gold-dim);border-radius:var(--r3);padding:10px;margin-top:8px;font-size:9px;color:var(--text2);line-height:1.7;}
 .hyp-block .hyp-title{font-family:var(--mono);font-size:8px;letter-spacing:1.5px;color:var(--gold2);font-weight:600;text-transform:uppercase;margin-bottom:5px;}
 .ind-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;}
 .ind-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r2);padding:7px 8px;}
 .ind-name{font-size:7.5px;color:var(--text3);font-family:var(--mono);letter-spacing:.8px;margin-bottom:3px;}
 .ind-val{font-family:var(--mono);font-size:10px;font-weight:600;}
-.peer-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border);font-size:9px;align-items:center;}
-.peer-name{color:var(--text2);flex:1;}
-.peer-bar{width:50px;height:3px;background:var(--void);border-radius:2px;overflow:hidden;margin:0 6px;}
-.peer-fill{height:100%;border-radius:2px;background:var(--blue);}
-.peer-sel{color:var(--gold2) !important;}
-.hw-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
-.hw-card{border-radius:var(--r3);padding:8px;}
-.hw-bull{background:rgba(0,208,132,.06);border:1px solid var(--green-dim);}
-.hw-bear{background:var(--red-bg);border:1px solid var(--red-dim);}
-.hw-title{font-family:var(--mono);font-size:7px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px;}
-.hw-bull .hw-title{color:var(--green);}
-.hw-bear .hw-title{color:var(--red);}
-.hw-item{font-size:8px;color:var(--text2);padding:2px 0;border-bottom:1px solid rgba(255,255,255,.03);display:flex;gap:5px;}
-.hw-item::before{content:'•';flex-shrink:0;}
-.hw-bull .hw-item::before{color:var(--green);}
-.hw-bear .hw-item::before{color:var(--red);}
 .bayes-block{background:var(--card);border:1px solid var(--border2);border-radius:var(--r3);padding:10px;}
 .bayes-meter{height:6px;background:var(--void);border-radius:3px;overflow:hidden;margin:7px 0;}
 .bayes-fill{height:100%;border-radius:3px;transition:width .8s ease;}
-.trust-tracker{background:var(--card);border:1px solid var(--border2);border-radius:var(--r3);padding:10px;margin-top:7px;}
-.bet-hist{font-size:9px;display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--border);}
-.mx-layout{display:flex;flex:1;overflow:hidden;}
-.mx-left{flex:1;display:flex;flex-direction:column;border-right:1px solid var(--border2);overflow:hidden;}
-.mx-right{width:280px;overflow-y:auto;background:var(--deep);}
-.panel-hd{padding:7px 13px;background:var(--panel);border-bottom:1px solid var(--border2);font-family:var(--mono);font-size:8px;font-weight:600;letter-spacing:2px;color:var(--gold);text-transform:uppercase;flex-shrink:0;}
-.sec-row{padding:7px 13px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:9px;}
-.sec-name{flex:1;font-size:9px;color:var(--text2);}
-.sec-bar-w{flex:1;height:3px;background:var(--void);border-radius:2px;overflow:hidden;}
-.sec-bar-f{height:100%;border-radius:2px;}
-.sec-pct{font-family:var(--mono);font-size:10px;font-weight:600;}
-.sqs-layout{display:flex;flex:1;overflow:hidden;}
-.sqs-grid{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;background:var(--border2);overflow-y:auto;align-content:start;}
-.sqs-card{background:var(--panel);padding:13px;transition:background .12s;}
-.sqs-card:hover{background:var(--hover);}
-.sqs-src{font-weight:700;font-size:10px;color:var(--text1);}
-.sqs-time{font-size:8px;color:var(--text4);}
-.sqs-txt{font-size:9px;color:var(--text2);line-height:1.6;margin:6px 0;}
-.sqs-bar{flex:1;height:3px;background:var(--void);border-radius:2px;overflow:hidden;}
-.sqs-fill{height:100%;border-radius:2px;}
-.macro-panel{width:260px;background:var(--deep);border-left:1px solid var(--border2);padding:12px;overflow-y:auto;flex-shrink:0;}
-.macro-panel::-webkit-scrollbar{width:3px;}
-.gauge-c{position:relative;height:110px;display:flex;align-items:center;justify-content:center;margin:8px 0;}
-.gauge-val{position:absolute;bottom:0;text-align:center;}
-.gauge-big{font-family:var(--display);font-size:30px;letter-spacing:1px;}
-.gauge-sm{font-family:var(--mono);font-size:7px;letter-spacing:2px;color:var(--text3);}
-.mi-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border);font-size:9px;}
-.mi-k{color:var(--text3);}
-.mi-v{font-family:var(--mono);font-weight:600;}
-.doc-wrap{flex:1;overflow-y:auto;}
-.doc-hero{background:linear-gradient(135deg,var(--deep) 0%,var(--card) 50%,#0a1208 100%);border-bottom:1px solid var(--border2);padding:24px 32px 20px;position:relative;overflow:hidden;}
-.doc-hero::before{content:'QUANTEDGE';position:absolute;right:20px;top:-10px;font-family:var(--display);font-size:120px;color:rgba(232,160,32,.04);pointer-events:none;letter-spacing:4px;}
-.doc-title{font-family:var(--display);font-size:24px;letter-spacing:2px;color:var(--gold2);margin-bottom:5px;}
-.doc-sub{font-size:10px;color:var(--text2);max-width:680px;line-height:1.7;}
-.step-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border2);}
-.step-card{background:var(--panel);padding:20px 22px;}
-.step-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:16px;flex-shrink:0;}
-.step-hd{font-family:var(--body);font-weight:700;font-size:12px;color:var(--text1);}
-.step-sub{font-size:8px;color:var(--text3);letter-spacing:1px;font-family:var(--mono);}
-.step-body{font-size:9px;color:var(--text2);line-height:1.8;margin-top:8px;}
-.note-box{border-radius:var(--r3);padding:9px 12px;font-size:9px;line-height:1.7;}
-.note-gold{background:var(--gold-bg);border:1px solid var(--gold-dim);color:var(--text2);}
-.note-green{background:var(--green-bg);border:1px solid var(--green-dim);color:var(--text2);}
-.note-blue{background:var(--blue-bg);border:1px solid var(--blue-dim);color:var(--text2);}
-.note-red{background:var(--red-bg);border:1px solid var(--red-dim);color:var(--text2);}
-.src-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r3);padding:10px;}
-.src-name{font-family:var(--body);font-weight:700;font-size:10px;color:var(--gold2);margin-bottom:3px;}
-.src-body{font-size:8.5px;color:var(--text2);line-height:1.6;margin-bottom:5px;}
-.src-link{color:var(--blue2);font-size:8px;text-decoration:none;}
-.src-link:hover{text-decoration:underline;}
-.src-freq{margin-top:5px;font-size:7.5px;color:var(--text4);font-family:var(--mono);}
-code{background:var(--void);padding:1px 5px;border-radius:var(--r2);font-size:8px;font-family:var(--mono);color:var(--text2);}
 .loader{position:fixed;inset:0;background:var(--void);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .5s;}
 .ldr-logo{font-family:var(--display);font-size:48px;letter-spacing:4px;color:var(--gold2);margin-bottom:4px;}
 .ldr-sub{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:var(--text3);margin-bottom:28px;}
@@ -247,19 +125,10 @@ code{background:var(--void);padding:1px 5px;border-radius:var(--r2);font-size:8p
 .toast{position:fixed;bottom:18px;right:18px;background:var(--card);border:1px solid var(--gold-dim);border-left:3px solid var(--gold);padding:9px 14px;border-radius:var(--r3);font-size:10px;z-index:9998;transform:translateX(240px);opacity:0;transition:all .3s;max-width:280px;}
 .toast.show{transform:translateX(0);opacity:1;}
 .toast-t{font-family:var(--mono);font-size:8px;letter-spacing:1.5px;color:var(--gold2);text-transform:uppercase;margin-bottom:3px;}
-.ml-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(155,89,245,.1);border:1px solid rgba(155,89,245,.3);border-radius:var(--r2);padding:2px 7px;font-size:7.5px;color:var(--purple2);font-family:var(--mono);}
-#trust-hist-wrap{padding:0 12px 12px;}
-.th-row{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--border);font-size:9px;}
-.th-tick{font-family:var(--mono);font-weight:600;min-width:90px;color:var(--text1);}
-.th-out{min-width:60px;}
-.th-pts{font-family:var(--mono);font-weight:600;min-width:40px;text-align:right;}
-@media(max-width:960px){.sidebar{width:180px;}}
-}
 </style>
 </head>
 <body>
 
-<!-- LOADER -->
 <div class="loader" id="loader">
   <div class="ldr-logo">QUANTEDGE</div>
   <div class="ldr-sub">ALPHA ENGINE v3.0 — LIVE PRODUCTION</div>
@@ -267,10 +136,8 @@ code{background:var(--void);padding:1px 5px;border-radius:var(--r2);font-size:8p
   <div class="ldr-status" id="ldr-status">Booting hypothesis engine...</div>
 </div>
 
-<!-- TOAST -->
 <div class="toast" id="toast"><div class="toast-t" id="toast-t">SIGNAL</div><div id="toast-m"></div></div>
 
-<!-- HEADER -->
 <div class="hdr">
   <div class="logo">QuantEdge <span class="logo-sub">Alpha Engine v3.0 · LIVE</span></div>
   <div class="vdiv"></div>
@@ -286,14 +153,12 @@ code{background:var(--void);padding:1px 5px;border-radius:var(--r2);font-size:8p
   </div>
 </div>
 
-<!-- API CONFIG BAR (NEW) -->
 <div style="background:var(--panel); border-bottom:1px solid var(--border2); padding:5px 14px; display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:9px;">
   <span style="color:var(--gold); font-weight:600;">API ENDPOINT:</span>
   <input type="text" id="api-url" placeholder="https://xxxx.ngrok-free.app" style="background:var(--void); border:1px solid var(--border2); color:var(--text1); padding:3px 8px; width:300px; outline:none; font-family:var(--mono);">
   <span id="api-status" style="color:var(--text4)">Disconnected</span>
 </div>
 
-<!-- TABS -->
 <div class="tabs">
   <div class="tab on" onclick="swTab('scanner')">⚡ Real Bet Scanner <span class="cnt" id="bet-cnt">0</span></div>
   <div class="tab" onclick="swTab('deepdive')">🔬 Deep Dive</div>
@@ -303,7 +168,6 @@ code{background:var(--void);padding:1px 5px;border-radius:var(--r2);font-size:8p
   <div class="tab ref" onclick="swTab('guide')">📖 How To Use</div>
 </div>
 
-<!-- MAIN -->
 <div class="main">
 <div class="sidebar">
   <div class="sb-sec">
@@ -320,7 +184,6 @@ code{background:var(--void);padding:1px 5px;border-radius:var(--r2);font-size:8p
 </div>
 
 <div class="content">
-<!-- SCANNER -->
 <div class="panel on" id="tab-scanner">
   <div class="sc-bar">
     <div class="kpi g"><span>REAL BETS</span><span class="v" id="kpi-rb">0</span></div>
@@ -336,7 +199,6 @@ code{background:var(--void);padding:1px 5px;border-radius:var(--r2);font-size:8p
   </div>
 </div>
 
-<!-- DEEP DIVE -->
 <div class="panel" id="tab-deepdive">
   <div class="dd-layout">
     <div class="dd-chart">
@@ -360,12 +222,34 @@ code{background:var(--void);padding:1px 5px;border-radius:var(--r2);font-size:8p
           <div class="hyt-row"><span class="hyt-k">Deployment</span><span class="hyt-v" id="hy-dep">₹—</span></div>
           <div class="hyt-row"><span class="hyt-k">Weight</span><span class="hyt-v" id="hy-wt">—%</span></div>
         </div>
+        <button id="add-ledger-btn" style="width:100%; margin-top:10px; background:var(--gold); border:none; padding:8px; font-family:var(--display); cursor:pointer; border-radius:var(--r2);" onclick="saveTrade()">ADD TO LEDGER</button>
+      </div>
+      <div class="dd-sec">
+        <div class="dd-lbl">🧪 Hypothesis</div>
+        <div class="hyp-block" id="dd-hyp">Select a stock to generate rationale.</div>
+      </div>
+      <div class="dd-sec">
+        <div class="dd-lbl">✅ 10-Point Filter</div>
+        <div id="sig-list"></div>
+      </div>
+      <div class="dd-sec">
+        <div class="dd-lbl">📊 Technicals</div>
+        <div class="ind-grid" id="ind-grid"></div>
+      </div>
+      <div class="dd-sec">
+        <div class="dd-lbl">📐 Bayesian Probability</div>
+        <div class="bayes-block">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="dd-lbl" style="margin-bottom:0">P(TARGET HIT)</div>
+            <div class="hyt-v" id="bp-prob">—%</div>
+          </div>
+          <div class="bayes-meter"><div class="bayes-fill" id="bp-bar" style="width:0%"></div></div>
+        </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- OTHER TABS (STUBS) -->
 <div class="panel" id="tab-matrix"><div style="padding:50px;text-align:center;color:var(--text4)">Risk Matrix active in Production API</div></div>
 <div class="panel" id="tab-sqs"><div style="padding:50px;text-align:center;color:var(--text4)">SQS Macro active in Production API</div></div>
 <div class="panel" id="tab-trust"><div style="padding:50px;text-align:center;color:var(--text4)">Trust Ledger linked to Google Sheets</div></div>
@@ -385,30 +269,22 @@ async function runScan() {
   const btn = document.getElementById('scan-btn');
   btn.textContent = '⏳ SCANNING...'; btn.classList.add('running');
   
-  // This header tells Ngrok to skip the "Warning" page and go straight to the Brain
-  const ngrokHeaders = {
-    "ngrok-skip-browser-warning": "69420"
-  };
+  const ngrokHeaders = { "ngrok-skip-browser-warning": "69420" };
 
   try {
-    // 1. Pre-Flight Audit
     const auditRes = await fetch(`${url}/audit`, { headers: ngrokHeaders });
-    if (!auditRes.ok) throw new Error(`Audit failed: ${auditRes.status}`);
     const auditData = await auditRes.json();
-    
     if (!auditData.healthy) {
       alert("SYSTEM CRITICAL ERROR: " + auditData.message);
       btn.textContent = '⚡ SCAN UNIVERSE'; btn.classList.remove('running');
       return;
     }
     
-    // 2. Execute Scan
     const minRoce = document.getElementById('min-roce').value;
     const minRev = document.getElementById('min-rev').value;
     const maxDe = document.getElementById('max-de').value;
     
     const scanRes = await fetch(`${url}/scan?min_roce=${minRoce}&min_rev=${minRev}&max_de=${maxDe}`, { headers: ngrokHeaders });
-    if (!scanRes.ok) throw new Error(`Scan failed: ${scanRes.status}`);
     const scanData = await scanRes.json();
     
     if (scanData.status === "success") {
@@ -418,8 +294,7 @@ async function runScan() {
       document.getElementById('sc-info').textContent = "Scan complete. Real Bets identified.";
     }
   } catch (e) {
-    console.error(e);
-    alert("Connection Error: " + e.message + "\n\nCheck if Colab is still running and the URL is correct.");
+    alert("Connection Error: " + e.message);
   } finally {
     btn.textContent = '⚡ SCAN UNIVERSE'; btn.classList.remove('running');
   }
@@ -453,29 +328,113 @@ function renderTable(data) {
   });
 }
 
-function loadDeepDive(r) {
+async function loadDeepDive(r) {
+  const url = document.getElementById('api-url').value;
+  const ngrokHeaders = { "ngrok-skip-browser-warning": "69420" };
+  
   document.getElementById('dd-ticker').textContent = r.ticker;
   document.getElementById('lv-entry').textContent = '₹' + r.entry;
   document.getElementById('lv-t1').textContent = '₹' + r.target_1;
   document.getElementById('lv-sl').textContent = '₹' + r.stop_loss;
   
+  try {
+    const res = await fetch(`${url}/deepdive/${r.ticker}`, { headers: ngrokHeaders });
+    const data = await res.json();
+    
+    // 1. Chart
+    renderChart(data.ohlcv);
+    
+    // 2. Hypothesis
+    document.getElementById('dd-hyp').innerHTML = `<div class="hyp-title">INVESTMENT HYPOTHESIS</div>${r.ticker} shows a VCP score of ${r.vcp_score} and a Maxim score of ${r.maxim_score}. Bayesian probability of success is ${(r.win_prob*100).toFixed(0)}%. Entry at ₹${r.entry} with a hard stop at ₹${r.stop_loss}.`;
+    
+    // 3. Checklist
+    const checks = [
+      ['VCP Tightness', data.vcp.pass, data.vcp.score],
+      ['Quality Score', data.maxim.pass, data.maxim.score],
+      ['Sentiment', data.sentiment.score > 0.5, data.sentiment.label],
+      ['Bayes Prob', data.bayes.posterior > 0.5, data.bayes.posterior]
+    ];
+    document.getElementById('sig-list').innerHTML = checks.map(([k,p,v]) => `<div class="sig-row"><div class="sig-k">${k}</div><div class="${p?'sig-pass':'sig-fail'}">${p?'✓':'✗'} ${v}</div></div>`).join('');
+    
+    // 4. Technicals
+    document.getElementById('ind-grid').innerHTML = `
+      <div class="ind-card"><div class="ind-name">RSI</div><div class="ind-val">${data.technicals.rsi}</div></div>
+      <div class="ind-card"><div class="ind-name">SMA 200</div><div class="ind-val">₹${data.technicals.sma200}</div></div>
+    `;
+    
+    // 5. Bayes
+    document.getElementById('bp-prob').textContent = (data.bayes.posterior*100).toFixed(0) + '%';
+    document.getElementById('bp-bar').style.width = (data.bayes.posterior*100) + '%';
+    
+  } catch (e) { console.error("DeepDive Error:", e); }
+  
+  // HYT Sizing
   const cap = parseFloat(document.getElementById('capital').value);
   const car = parseFloat(document.getElementById('car').value) / 100;
   const riskAmt = cap * car;
   const riskPerShare = r.entry - r.stop_loss;
   const shares = Math.floor(riskAmt / riskPerShare);
   const dep = shares * r.entry;
-  
   document.getElementById('hy-shr').textContent = shares;
   document.getElementById('hy-dep').textContent = '₹' + dep.toLocaleString();
   document.getElementById('hy-wt').textContent = ((dep/cap)*100).toFixed(2) + '%';
+}
+
+function renderChart(data) {
+  const wrap = document.getElementById('chart-wrap');
+  wrap.innerHTML = '';
+  const chart = LightweightCharts.createChart(wrap, {
+    width: wrap.clientWidth, height: wrap.clientHeight,
+    layout: { background: { color: '#04060d' }, textColor: '#8892b0' },
+    grid: { vertLines: { color: '#141e33' }, horzLines: { color: '#141e33' } },
+  });
+  const candleSeries = chart.addCandlestickSeries({ upColor: '#00d084', downColor: '#f03060' });
+  const formattedData = data.map(d => ({
+    time: d.Date / 1000, open: d.Open, high: d.High, low: d.Low, close: d.Close
+  }));
+  candleSeries.setData(formattedData);
+  chart.timeScale().fitContent();
+}
+
+async function saveTrade() {
+  const url = document.getElementById('api-url').value;
+  if (!activeBet) return;
+  
+  const tradeData = {
+    id: "T-" + Date.now(),
+    ticker: activeBet.ticker,
+    date: new Date().toLocaleDateString(),
+    entry: activeBet.entry,
+    sl: activeBet.stop_loss,
+    t1: activeBet.target_1,
+    rrr: activeBet.rrr,
+    ts: new Date().toISOString()
+  };
+  
+  try {
+    const res = await fetch(`${url}/trade`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', "ngrok-skip-browser-warning": "69420" },
+      body: JSON.stringify(tradeData)
+    });
+    if (res.ok) {
+      showToast("SUCCESS", `Trade ${activeBet.ticker} saved to Ledger.`);
+    }
+  } catch (e) { alert("Error saving trade: " + e.message); }
+}
+
+function showToast(title, msg) {
+  document.getElementById('toast-t').textContent = title;
+  document.getElementById('toast-m').textContent = msg;
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 4000);
 }
 
 function swTab(tab) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
   document.getElementById('tab-' + tab).classList.add('on');
-  // Fix for event target
   const activeTab = document.querySelector(`.tab[onclick="swTab('${tab}')"]`);
   if(activeTab) activeTab.classList.add('on');
 }
