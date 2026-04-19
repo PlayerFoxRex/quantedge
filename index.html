@@ -257,7 +257,6 @@ tr.sel td{background:rgba(232,160,32,.05);}
 </div>
 </div>
 </div>
-
 <script>
 let activeBet = null;
 let chartObj = null;
@@ -265,10 +264,8 @@ let chartObj = null;
 async function runScan() {
   const url = document.getElementById('api-url').value;
   if (!url) { alert("Please enter the API Endpoint URL from Colab"); return; }
-  
   const btn = document.getElementById('scan-btn');
   btn.textContent = '⏳ SCANNING...'; btn.classList.add('running');
-  
   const ngrokHeaders = { "ngrok-skip-browser-warning": "69420" };
 
   try {
@@ -279,25 +276,16 @@ async function runScan() {
       btn.textContent = '⚡ SCAN UNIVERSE'; btn.classList.remove('running');
       return;
     }
-    
-    const minRoce = document.getElementById('min-roce').value;
-    const minRev = document.getElementById('min-rev').value;
-    const maxDe = document.getElementById('max-de').value;
-    
-    const scanRes = await fetch(`${url}/scan?min_roce=${minRoce}&min_rev=${minRev}&max_de=${maxDe}`, { headers: ngrokHeaders });
+    const scanRes = await fetch(`${url}/scan?min_roce=${document.getElementById('min-roce').value}&min_rev=${document.getElementById('min-rev').value}&max_de=${document.getElementById('max-de').value}`, { headers: ngrokHeaders });
     const scanData = await scanRes.json();
-    
     if (scanData.status === "success") {
       renderTable(scanData.data);
       document.getElementById('kpi-rb').textContent = scanData.data.filter(r => r.status === 'REAL BET').length;
       document.getElementById('bet-cnt').textContent = scanData.data.filter(r => r.status === 'REAL BET').length;
       document.getElementById('sc-info').textContent = "Scan complete. Real Bets identified.";
     }
-  } catch (e) {
-    alert("Connection Error: " + e.message);
-  } finally {
-    btn.textContent = '⚡ SCAN UNIVERSE'; btn.classList.remove('running');
-  }
+  } catch (e) { alert("Connection Error: " + e.message); } 
+  finally { btn.textContent = '⚡ SCAN UNIVERSE'; btn.classList.remove('running'); }
 }
 
 function renderTable(data) {
@@ -306,24 +294,8 @@ function renderTable(data) {
   data.forEach((r, idx) => {
     const tr = document.createElement('tr');
     const rankClass = r.status === 'REAL BET' ? 'rank-g' : 'rank-y';
-    tr.innerHTML = `
-      <td><div class="rank ${rankClass}">${idx+1}</div></td>
-      <td><div style="font-family:var(--mono);font-weight:600">${r.ticker}</div></td>
-      <td>₹${r.Price || r.entry || '—'}</td>
-      <td>${r.vcp_score}</td>
-      <td>${r.maxim_score}</td>
-      <td>${(r.win_prob*100).toFixed(0)}%</td>
-      <td><span class="sts ${r.status === 'REAL BET' ? 'sts-rb' : 'sts-wt'}">${r.status}</span></td>
-      <td>${r.rrr}</td>
-      <td>₹${r.entry}</td>
-      <td>₹${r.target_1}</td>
-      <td>₹${r.stop_loss}</td>
-    `;
-    tr.onclick = () => {
-      activeBet = r;
-      loadDeepDive(r);
-      swTab('deepdive');
-    };
+    tr.innerHTML = `<td><div class="rank ${rankClass}">${idx+1}</div></td><td><div style="font-family:var(--mono);font-weight:600">${r.ticker}</div></td><td>₹${r.Price || r.entry || '—'}</td><td>${r.vcp_score}</td><td>${r.maxim_score}</td><td>${(r.win_prob*100).toFixed(0)}%</td><td><span class="sts ${r.status === 'REAL BET' ? 'sts-rb' : 'sts-wt'}">${r.status}</span></td><td>${r.rrr}</td><td>₹${r.entry}</td><td>₹${r.target_1}</td><td>₹${r.stop_loss}</td>`;
+    tr.onclick = () => { activeBet = r; loadDeepDive(r); swTab('deepdive'); };
     tbody.appendChild(tr);
   });
 }
@@ -331,7 +303,6 @@ function renderTable(data) {
 async function loadDeepDive(r) {
   const url = document.getElementById('api-url').value;
   const ngrokHeaders = { "ngrok-skip-browser-warning": "69420" };
-  
   document.getElementById('dd-ticker').textContent = r.ticker;
   document.getElementById('lv-entry').textContent = '₹' + r.entry;
   document.getElementById('lv-t1').textContent = '₹' + r.target_1;
@@ -341,7 +312,7 @@ async function loadDeepDive(r) {
     const res = await fetch(`${url}/deepdive/${r.ticker}`, { headers: ngrokHeaders });
     const data = await res.json();
     
-    // 1. Chart
+    // 1. Chart Rendering
     renderChart(data.ohlcv);
     
     // 2. Hypothesis
@@ -357,10 +328,7 @@ async function loadDeepDive(r) {
     document.getElementById('sig-list').innerHTML = checks.map(([k,p,v]) => `<div class="sig-row"><div class="sig-k">${k}</div><div class="${p?'sig-pass':'sig-fail'}">${p?'✓':'✗'} ${v}</div></div>`).join('');
     
     // 4. Technicals
-    document.getElementById('ind-grid').innerHTML = `
-      <div class="ind-card"><div class="ind-name">RSI</div><div class="ind-val">${data.technicals.rsi}</div></div>
-      <div class="ind-card"><div class="ind-name">SMA 200</div><div class="ind-val">₹${data.technicals.sma200}</div></div>
-    `;
+    document.getElementById('ind-grid').innerHTML = `<div class="ind-card"><div class="ind-name">RSI</div><div class="ind-val">${data.technicals.rsi}</div></div><div class="ind-card"><div class="ind-name">SMA 200</div><div class="ind-val">₹${data.technicals.sma200}</div></div>`;
     
     // 5. Bayes
     document.getElementById('bp-prob').textContent = (data.bayes.posterior*100).toFixed(0) + '%';
@@ -368,7 +336,6 @@ async function loadDeepDive(r) {
     
   } catch (e) { console.error("DeepDive Error:", e); }
   
-  // HYT Sizing
   const cap = parseFloat(document.getElementById('capital').value);
   const car = parseFloat(document.getElementById('car').value) / 100;
   const riskAmt = cap * car;
@@ -389,9 +356,16 @@ function renderChart(data) {
     grid: { vertLines: { color: '#141e33' }, horzLines: { color: '#141e33' } },
   });
   const candleSeries = chart.addCandlestickSeries({ upColor: '#00d084', downColor: '#f03060' });
+  
+  // Map data to the exact format Lightweight Charts requires
   const formattedData = data.map(d => ({
-    time: d.Date / 1000, open: d.Open, high: d.High, low: d.Low, close: d.Close
-  }));
+    time: d.Date, 
+    open: parseFloat(d.Open), 
+    high: parseFloat(d.High), 
+    low: parseFloat(d.Low), 
+    close: parseFloat(d.Close)
+  })).sort((a, b) => a.time < b.time ? -1 : 1);
+  
   candleSeries.setData(formattedData);
   chart.timeScale().fitContent();
 }
@@ -399,27 +373,10 @@ function renderChart(data) {
 async function saveTrade() {
   const url = document.getElementById('api-url').value;
   if (!activeBet) return;
-  
-  const tradeData = {
-    id: "T-" + Date.now(),
-    ticker: activeBet.ticker,
-    date: new Date().toLocaleDateString(),
-    entry: activeBet.entry,
-    sl: activeBet.stop_loss,
-    t1: activeBet.target_1,
-    rrr: activeBet.rrr,
-    ts: new Date().toISOString()
-  };
-  
+  const tradeData = { id: "T-"+Date.now(), ticker: activeBet.ticker, date: new Date().toLocaleDateString(), entry: activeBet.entry, sl: activeBet.stop_loss, t1: activeBet.target_1, rrr: activeBet.rrr, ts: new Date().toISOString() };
   try {
-    const res = await fetch(`${url}/trade`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', "ngrok-skip-browser-warning": "69420" },
-      body: JSON.stringify(tradeData)
-    });
-    if (res.ok) {
-      showToast("SUCCESS", `Trade ${activeBet.ticker} saved to Ledger.`);
-    }
+    const res = await fetch(`${url}/trade`, { method: 'POST', headers: { 'Content-Type': 'application/json', "ngrok-skip-browser-warning": "69420" }, body: JSON.stringify(tradeData) });
+    if (res.ok) showToast("SUCCESS", `Trade ${activeBet.ticker} saved to Ledger.`);
   } catch (e) { alert("Error saving trade: " + e.message); }
 }
 
@@ -455,5 +412,6 @@ window.onload = () => {
   }, 400);
 };
 </script>
+
 </body>
 </html>
